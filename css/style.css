@@ -1,0 +1,239 @@
+/* =========================================================
+   Apresentação · design system Festival do Brasil
+   Tokens (cores, tinta/acento, fontes) vêm do tokens.css publicado.
+   Regras: cores chapadas, sem degradê, sem cantos arredondados,
+   sem sombra desfocada, sem emoji nem ícones de terceiros.
+   ========================================================= */
+
+/* Os assets são lidos direto do design system publicado
+   (https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/).
+   Ao subir para um repo, dá para copiar a pasta assets/ e trocar essas URLs por caminhos relativos. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--preto); overflow: hidden; }
+body { font-family: var(--font-barlow); color: var(--preto); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 0; }
+
+/* ---------- Palco 1920×1080 escalado para caber na tela ---------- */
+.palco {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--escala, 1));
+  overflow: hidden; background: var(--preto);
+}
+.slide {
+  position: absolute; inset: 0; overflow: hidden; isolation: isolate;
+  visibility: hidden;
+  clip-path: inset(0 100% 0 0);           /* entra como um recorte chapado, sem fade */
+  transition: clip-path .55s cubic-bezier(.7, 0, .2, 1), visibility 0s .55s;
+}
+.slide.ativo { visibility: visible; clip-path: inset(0 0 0 0); z-index: 2; transition: clip-path .55s cubic-bezier(.7, 0, .2, 1); }
+.slide.saindo { visibility: visible; clip-path: inset(0 0 0 0); z-index: 1; }
+
+/* ---------- Camadas comuns (receitas do design system) ---------- */
+.padrao-canto {
+  position: absolute; top: 0; right: 0; width: 620px; height: 140px;
+  background: var(--marinho) url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Padrao/padrao-bandeiras.svg") right top / auto 300% no-repeat;
+}
+.brilho {
+  position: absolute; width: var(--w, 30px); aspect-ratio: 184.76 / 193.62; background: var(--cor, var(--branco));
+  -webkit-mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/brilho.svg") center / contain no-repeat;
+          mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/brilho.svg") center / contain no-repeat;
+}
+.orn {
+  display: block; height: 40px; flex: 1;
+  background: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/ornamento-faixa.svg") left center / auto 100% repeat-x;
+}
+.tira {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+  background: var(--marinho) url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Padrao/padrao-bandeiras.svg") center / cover;
+}
+.textura {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply; opacity: .35;
+  background:
+    url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Texturas/grit01.png") center / cover no-repeat,
+    url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Texturas/halftone01.png") 30% 40% / cover no-repeat;
+}
+
+/* ---------- Key visual (capa e encerramento) ---------- */
+.kv { --fundo: var(--azul); --letra: var(--branco); --sombra: var(--vermelho); --data: var(--ciano); --losango: var(--branco);
+  background: var(--fundo); padding: 200px 120px 0; }
+.kv-azul    { --fundo: var(--azul);    --letra: var(--branco); --sombra: var(--vermelho); --data: var(--ciano); --losango: var(--branco); }
+.kv-amarelo { --fundo: var(--amarelo); --letra: var(--branco); --sombra: var(--azul);     --data: var(--roxo);  --losango: var(--ciano); }
+
+.logo-ext { position: relative; z-index: 2; width: 1180px; aspect-ratio: 1178.167 / 386.699; }
+.logo-ext span {
+  position: absolute; inset: 0; background: var(--sombra);
+  -webkit-mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Logos/fb-logo-horizontal-white.svg") center / contain no-repeat;
+          mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Logos/fb-logo-horizontal-white.svg") center / contain no-repeat;
+  transform: translate(calc(var(--k) * .28%), calc(var(--k) * .78%));
+}
+.logo-ext span.topo { background: var(--letra); }
+.logo-vertical { width: 640px; aspect-ratio: 584.496 / 513.687; }
+.logo-vertical span {
+  -webkit-mask-image: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Logos/fb-logo-vertical-white.svg");
+          mask-image: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Logos/fb-logo-vertical-white.svg");
+  transform: translate(calc(var(--k) * .5%), calc(var(--k) * .6%));
+}
+
+.losango-kv {
+  position: absolute; z-index: 2; right: 330px; top: 200px; width: 300px; aspect-ratio: 362.42 / 235.75; background: var(--losango);
+  -webkit-mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/losango-bandeira.svg") center / contain no-repeat;
+          mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/losango-bandeira.svg") center / contain no-repeat;
+}
+.data-pilha {
+  position: absolute; z-index: 2; right: 120px; top: 190px; margin: 0;
+  font: 400 72px/1.1 var(--font-chunk); letter-spacing: .06em; text-align: center; color: var(--data);
+}
+.kv-titulo {
+  position: relative; z-index: 2; margin: 70px 0 0;
+  font: 800 150px/.9 var(--font-burn); text-transform: uppercase; color: var(--amarelo);
+  text-shadow: .03em .05em 0 var(--vermelho);
+}
+.kv-amarelo .kv-titulo.kv-fim { position: absolute; left: 860px; top: 470px; margin: 0; color: var(--tinta-sobre-amarelo); text-shadow: .03em .05em 0 var(--acento-sobre-amarelo); }
+.kv-amarelo .logo-ext { margin-top: 0; }
+
+.faixa-rodape {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 40px; display: flex; align-items: center; gap: 28px;
+  padding: 0 0 0 0;
+}
+.faixa-rodape b { flex: none; font: 400 34px/1 var(--font-chunk); text-transform: uppercase; letter-spacing: .04em; color: var(--branco); }
+.kv-amarelo .faixa-rodape b { color: var(--preto); }
+
+/* ---------- Abertura de seção (nível 2) ---------- */
+.secao { --cor: var(--azul); --letra: var(--branco); --sombra: var(--vermelho); --acento: var(--amarelo);
+  background: var(--cor); color: var(--letra); }
+.secao-vermelho { --cor: var(--vermelho); --sombra: var(--azul); --acento: var(--amarelo); }
+.secao-miolo { position: absolute; z-index: 2; left: 120px; top: 260px; }
+.secao small { display: block; margin-bottom: 40px; font: 400 48px/1 var(--font-chunk); letter-spacing: .06em; text-transform: uppercase; color: var(--acento); }
+.secao h2 { margin: 0; font: 800 230px/.88 var(--font-burn); text-transform: uppercase; text-shadow: .035em .06em 0 var(--sombra); }
+.secao-apoio { margin: 56px 0 0; font: 600 34px/1.3 var(--font-barlow); max-width: 30ch; }
+.orn-solta { position: absolute; left: 0; right: 0; bottom: 130px; z-index: 2; }
+
+/* ---------- Leitura (nível 1) ---------- */
+.leitura { background: var(--branco); padding: 120px 140px; color: #15181d; }
+.sub {
+  display: flex; align-items: baseline; gap: 26px; margin: 0 0 48px; padding-top: 26px;
+  border-top: 8px solid var(--preto);
+  font: 800 96px/.95 var(--font-burn); text-transform: uppercase;
+}
+.sub span { font: 400 .5em/1 var(--font-chunk); background: var(--amarelo); color: var(--preto); padding: 14px 18px; align-self: center; }
+.sub-branco { border-top-color: var(--branco); color: var(--branco); }
+
+.leitura:not(.tempo) { display: grid; grid-template-columns: 1fr 760px; gap: 100px; align-content: start; }
+.leitura .col-texto p { max-width: 46ch; font-size: 28px; line-height: 1.45; margin: 0 0 28px; }
+.leitura .col-texto .lead { font-weight: 700; font-size: 36px; line-height: 1.3; }
+.botao {
+  display: inline-block; margin-top: 12px;
+  font: 400 30px/1 var(--font-chunk); text-transform: uppercase; letter-spacing: .03em;
+  background: var(--amarelo); color: var(--preto); text-decoration: none; padding: 22px 30px;
+}
+.botao:hover, .botao:focus-visible { background: var(--preto); color: var(--amarelo); outline: none; }
+
+/* ---------- Foto genérica: cor chapada + retícula (placeholder) ---------- */
+.foto { position: relative; margin: 0; overflow: hidden; background: var(--c, var(--azul)); min-height: 300px; display: block; width: 100%; }
+.foto::before {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55;
+  background: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Texturas/halftone02.png") center / cover;
+}
+.foto::after {
+  content: var(--rot, "FOTO"); position: absolute; left: 24px; top: 24px;
+  font: 400 28px/1 var(--font-chunk); letter-spacing: .06em; background: var(--preto); color: var(--branco); padding: 10px 14px;
+}
+.foto figcaption { position: absolute; left: 24px; bottom: 24px; background: var(--branco); padding: 8px 12px; font-size: 22px; }
+.leitura > .foto { height: 820px; }
+.foto-azul { --c: var(--azul); } .foto-vermelho { --c: var(--vermelho); } .foto-verde { --c: var(--verde-bandeira); }
+.foto-roxo { --c: var(--roxo); } .foto-amarelo { --c: var(--amarelo); } .foto-laranja { --c: var(--laranja); } .foto-ciano { --c: var(--azul-claro); }
+
+/* ---------- Números ---------- */
+.numeros { background: var(--marinho); padding: 120px 140px; }
+.grade-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+.num { padding: 48px 36px 40px; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; }
+.num b { font: 400 150px/1 var(--font-chunk); font-variant-numeric: tabular-nums; }
+.num span { font: 800 54px/.95 var(--font-burn); text-transform: uppercase; }
+.num-amarelo { background: var(--amarelo); color: var(--tinta-sobre-amarelo); }
+.num-verde   { background: var(--verde);   color: var(--tinta-sobre-verde); }
+.num-ciano   { background: var(--ciano);   color: var(--tinta-sobre-ciano); }
+.num-laranja { background: var(--laranja); color: var(--tinta-sobre-laranja); }
+.nota { color: var(--branco); font-size: 22px; margin-top: 36px; }
+
+/* ---------- Linha do tempo ---------- */
+.etapas { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-bottom: 8px solid var(--preto); }
+.etapas button { width: 100%; text-align: left; padding: 26px 22px; font: 800 52px/1 var(--font-burn); text-transform: uppercase; color: var(--preto); }
+.etapas button i { display: block; font: 400 28px/1 var(--font-chunk); font-style: normal; margin-bottom: 14px; }
+.etapas button[aria-selected="true"] { background: var(--azul); color: var(--branco); }
+.etapas button:hover:not([aria-selected="true"]) { background: var(--amarelo); }
+.etapa-painel { position: relative; height: 440px; }
+.etapa { display: none; background: var(--amarelo); padding: 56px 64px; height: 100%; position: relative; }
+.etapa.ativa { display: block; }
+.etapa h3 { margin: 0 0 24px; font: 800 120px/.9 var(--font-burn); text-transform: uppercase; text-shadow: .03em .05em 0 var(--branco); }
+.etapa p { font-size: 32px; line-height: 1.4; max-width: 50ch; margin: 0; }
+.etapa .quando { position: absolute; right: 64px; top: 56px; font: 400 44px/1 var(--font-chunk); color: var(--vermelho); }
+.dica { position: absolute; right: 140px; bottom: 60px; margin: 0; font: 400 22px/1 var(--font-chunk); text-transform: uppercase; letter-spacing: .06em; color: #555; }
+.dica-branca { color: var(--branco); }
+
+/* ---------- Galeria ---------- */
+.galeria { background: var(--roxo); padding: 120px 140px; }
+.grade-fotos { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 330px; gap: 24px; }
+.grade-fotos .foto { min-height: 0; height: 100%; transition: transform .2s; }
+.grade-fotos .foto:hover, .grade-fotos .foto:focus-visible { transform: translate(-8px, -8px); box-shadow: 8px 8px 0 var(--amarelo); outline: none; }
+
+/* ---------- Frase (cartaz) ---------- */
+.frase {
+  background: var(--marinho) url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Padrao/padrao-bandeiras.svg") center / cover;
+  display: grid; place-items: center;
+}
+.frase-miolo { position: relative; z-index: 2; background: var(--branco); width: 1560px; height: 760px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.hino { margin: 0; font: 400 190px/.756 var(--font-enligas); text-transform: lowercase; }
+.hino .azul-claro { color: var(--azul-claro); } .hino .vermelho { color: var(--vermelho); }
+.data-linha { margin: 90px 0 0; display: flex; align-items: center; gap: 26px; font: 400 60px/1 var(--font-chunk); letter-spacing: .06em; color: var(--azul); }
+.brilho-in { display: inline-block; width: 40px; aspect-ratio: 184.76 / 193.62; background: var(--vermelho);
+  -webkit-mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/brilho.svg") center / contain no-repeat;
+          mask: url("https://zionproduz.github.io/fb2027-pixel-map-site/design-system/assets/Elementos/brilho.svg") center / contain no-repeat; }
+
+/* ---------- Programação (tabela) ---------- */
+.leitura:has(.tabela) { display: block; }
+.filtros { display: flex; gap: 16px; margin-bottom: 36px; }
+.filtro { font: 400 26px/1 var(--font-chunk); text-transform: uppercase; letter-spacing: .03em; padding: 18px 24px; border: 4px solid var(--preto); }
+.filtro.ativo { background: var(--preto); color: var(--amarelo); }
+.filtro:hover:not(.ativo) { background: var(--amarelo); }
+.tabela { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 32px; }
+.tabela th, .tabela td { text-align: left; padding: 18px 24px 18px 0; border-bottom: 2px solid #d0d0d0; }
+.tabela th { font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: #555; }
+.tabela td:first-child { font: 400 34px/1 var(--font-chunk); width: 200px; }
+.tabela tr.oculta { display: none; }
+
+/* ---------- Equipe ---------- */
+.equipe { background: var(--branco); padding: 120px 140px; }
+.grade-equipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.area { padding: 40px 36px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+.area h3 { margin: 0; font: 800 68px/.92 var(--font-burn); text-transform: uppercase; }
+.area p { margin: 0; font-size: 30px; font-weight: 600; }
+.area-vermelho { background: var(--vermelho); color: var(--tinta-sobre-vermelho); }
+.area-azul     { background: var(--azul); color: var(--tinta-sobre-azul); }
+.area-ciano    { background: var(--ciano); color: var(--tinta-sobre-ciano); }
+.area-roxo     { background: var(--roxo); color: var(--tinta-sobre-roxo); }
+.area-amarelo  { background: var(--amarelo); color: var(--tinta-sobre-amarelo); }
+.area-verde    { background: var(--verde); color: var(--tinta-sobre-verde); }
+
+/* ---------- Navegação (fora do palco) ---------- */
+.nav { position: fixed; z-index: 20; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 6px; background: var(--preto); color: var(--branco); padding: 6px; }
+.nav-btn { font: 400 18px/1 var(--font-chunk); color: var(--branco); padding: 10px 14px; text-transform: uppercase; }
+.nav-btn:hover, .nav-btn:focus-visible { background: var(--amarelo); color: var(--preto); outline: none; }
+.nav-num { font: 400 16px/1 var(--font-chunk); padding: 0 8px; letter-spacing: .06em; }
+.nav-num b { color: var(--amarelo); font-weight: 400; }
+.progresso { position: fixed; z-index: 20; left: 0; right: 0; top: 0; height: 6px; background: var(--preto); }
+.progresso span { display: block; height: 100%; width: 10%; background: var(--amarelo); transition: width .4s; }
+
+/* Índice e lightbox */
+.indice, .lightbox { position: fixed; inset: 0; z-index: 30; background: var(--azul); display: grid; place-items: center; }
+.indice[hidden], .lightbox[hidden] { display: none; }
+.indice-miolo { width: min(900px, 90vw); color: var(--branco); }
+.indice h2 { font: 800 clamp(48px, 8vw, 110px)/.9 var(--font-burn); text-transform: uppercase; margin: 0 0 24px; text-shadow: .035em .06em 0 var(--vermelho); }
+.indice ol { list-style: none; margin: 0 0 28px; padding: 0; columns: 2; }
+.indice li button { display: flex; gap: 14px; align-items: baseline; padding: 8px 10px; width: 100%; text-align: left; font: 800 clamp(20px, 2.4vw, 34px)/1 var(--font-burn); text-transform: uppercase; color: var(--branco); }
+.indice li button i { font: 400 .7em/1 var(--font-chunk); font-style: normal; color: var(--ciano); }
+.indice li button:hover, .indice li button:focus-visible { background: var(--amarelo); color: var(--preto); outline: none; }
+.lightbox { background: var(--preto); align-content: center; gap: 18px; }
+.lb-foto { width: min(80vw, 1300px); aspect-ratio: 16 / 9; min-height: 0; }
+.lightbox p { margin: 0; color: var(--branco); font-size: 20px; }
